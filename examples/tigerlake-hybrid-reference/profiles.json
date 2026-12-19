@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "variable": "SaSetup",
+  "guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+  "data_size": 1088,
+  "modes": {
+    "external": {
+      "description": "PEG primary + Internal Graphics Auto: external POST/GRUB, internal panel off",
+      "fields": [
+        {
+          "label": "Primary Display",
+          "hii_offset": "0xBA",
+          "size": 1,
+          "expect": 4,
+          "value": 1
+        },
+        {
+          "label": "Internal Graphics",
+          "hii_offset": "0xC0",
+          "size": 1,
+          "expect": 2,
+          "value": 2
+        }
+      ]
+    },
+    "default": {
+      "description": "HG primary + Internal Graphics Auto: internal POST and hybrid OS",
+      "fields": [
+        {
+          "label": "Primary Display",
+          "hii_offset": "0xBA",
+          "size": 1,
+          "expect": 1,
+          "value": 4
+        },
+        {
+          "label": "Internal Graphics",
+          "hii_offset": "0xC0",
+          "size": 1,
+          "expect": 2,
+          "value": 2
+        }
+      ]
+    }
+  }
+}

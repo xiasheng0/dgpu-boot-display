@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Firmware images, NVRAM dumps, IFR dumps, and generated USB kits must never
+# be committed to this repository.
+*.bin
+*.rom
+*.fd
+*.efi
+*.cap
+*.img
+*.raw
+*.dump
+*.dmp
+*.ifr
+*.ifr.txt
+*.log
+bios-dumps/
+var-dumps/
+usb-kit/
+SaSetup.bin
+Setup.bin
