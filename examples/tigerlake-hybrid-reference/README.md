@@ -1,9 +1,10 @@
-# Reference profile: Tiger Lake-H + NVIDIA, no MUX
+# Reference profile: MECHREVO X8 Pro (Tiger Lake-H + NVIDIA, no MUX)
 
-This folder is an anonymized record of the platform on which the method was tested. It contains **no firmware, IFR text, or dmpstore dumps**, and it should not be applied to another machine without confirming every identity field.
+This folder is a sanitized record of the platform on which the method was tested: a MECHREVO X8 Pro. It contains **no firmware, IFR text, or dmpstore dumps**, and it should not be applied to another machine without confirming every identity field.
 
 ## Platform summary
 
+- laptop: MECHREVO X8 Pro (机械革命 X8 Pro)
 - 11th-gen Intel Tiger Lake-H CPU family
 - NVIDIA GA106M discrete GPU
 - hybrid graphics, no MUX observed
@@ -14,7 +15,7 @@ This folder is an anonymized record of the platform on which the method was test
 - setup data size `0x440` bytes
 - HII offsets: `Primary Display 0xBA`, `Internal Graphics 0xC0`
 
-The laptop model, firmware version, serial numbers, and machine identifiers are deliberately not recorded here.
+The laptop model is recorded as a compatibility reference. Firmware version, serial numbers, and machine identifiers are not recorded here. The model name is used only for identification; this project is not affiliated with MECHREVO.
 
 ## Fields
 
@@ -60,4 +61,4 @@ Then build and use the USB kit. The actual binary dumps are generated from your 
 - Failed variant: `Primary=PEG` with `Internal=Enabled` was normalized back to `Primary=HG` after a boot.
 - Failed persistence: external-first `ConOut`/`ConOutDev` was installed successfully in a UEFI Shell but restored by the firmware after reboot.
 
-The detailed, anonymous write-up is in [docs/findings.md](../../docs/findings.md). This is a single-platform result; it is not a guarantee for other firmware.
+The detailed, sanitized write-up is in [docs/findings.md](../../docs/findings.md). This is a single-platform result; it is not a guarantee for other firmware.

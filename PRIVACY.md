@@ -3,8 +3,8 @@
 ## Summary
 
 - The tools in this repository are offline. They make no network requests and collect no telemetry.
-- The repository does not contain serial numbers, system UUIDs, MAC addresses, hostnames, usernames, personal filesystem paths, BIOS/IFR dumps, or NVRAM dumps.
-- The reference platform and test results are intentionally anonymized.
+- The repository does not contain serial numbers, system UUIDs, MAC addresses, hostnames, local usernames, personal filesystem paths, BIOS/IFR dumps, or NVRAM dumps.
+- The repository intentionally identifies the tested laptop model (MECHREVO X8 Pro) and the maintainer's GitHub account (@xiasheng0). These are public project metadata, not leaked machine data.
 - GitHub itself processes repository, issue, and account data under GitHub's terms. Publishing a public repository or opening an issue necessarily exposes the GitHub account that does so.
 
 ## What is not stored here
@@ -12,10 +12,11 @@
 The project deliberately excludes:
 
 - machine serial numbers, board serial numbers, and service tags;
+- the maintainer's real name, private email address, phone number, or other private contact details;
 - system/board/product UUIDs;
 - MAC addresses and IP addresses;
 - Windows product keys, TPM measurements, and Secure Boot certificates;
-- the user's hostname, login name, home directory, shell history, and disk identifiers;
+- local hostnames, OS login names, home directories, shell history, and disk identifiers;
 - BIOS/firmware backups, setup-variable dumps, and IFR text files;
 - firmware images, VBIOS, EC/ME images, and vendor utilities;
 - photographs of boot screens that show the laptop model, a taskbar, notifications, or account names.
@@ -54,7 +55,7 @@ Result: external POST logo / external GRUB / internal panel / OS behavior
 Firmware normalization observed: yes/no/unknown
 ```
 
-Exact laptop model is optional. If you include it, do not include the service tag, serial number, or a photo of the label. Do not include unrelated DMI output "just in case".
+The reference model is MECHREVO X8 Pro. Contributors may include their own model if they choose, but must not include the service tag, serial number, or a photo of the label. Do not include unrelated DMI output "just in case".
 
 ## Git history and GitHub account
 

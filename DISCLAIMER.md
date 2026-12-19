@@ -1,6 +1,6 @@
 # Disclaimer and responsible use
 
-This is an independent interoperability research project. It is not affiliated with, endorsed by, sponsored by, or supported by any laptop, GPU, firmware, BIOS, or software vendor. Product names, if any, are used only to identify hardware types; all trademarks remain the property of their owners.
+This is an independent interoperability research project. It is not affiliated with, endorsed by, sponsored by, or supported by any laptop, GPU, firmware, BIOS, or software vendor. Product names, including MECHREVO X8 Pro, are used only to identify hardware types; all trademarks remain the property of their owners.
 
 ## No warranty
 
@@ -41,7 +41,7 @@ Do not use this project to defeat a security control or to modify hardware you a
 
 ## Scope
 
-The tested behavior is described in [docs/findings.md](docs/findings.md) and is limited to one anonymized platform. Nothing here promises broad compatibility. Hardware with a display MUX, different external-port routing, or different firmware can behave differently.
+The tested behavior is described in [docs/findings.md](docs/findings.md) and is limited to one reference platform (MECHREVO X8 Pro). Nothing here promises broad compatibility. Hardware with a display MUX, different external-port routing, or different firmware can behave differently.
 
 ## Third-party links
 

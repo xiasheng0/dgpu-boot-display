@@ -6,7 +6,7 @@
 
 本项目适用于“内屏接核显、外接显示口接独显”的笔记本：通过修改 UEFI NVRAM 中的一个显示策略设置，让独显成为启动阶段的主显示。设置可回滚，提供离线校验工具和 UEFI Shell U 盘工具包生成器。
 
-> **状态：单平台参考实现。** 参考验证平台为 Intel Tiger Lake-H + NVIDIA GA106M、混合输出、无 MUX。不同固件的变量名、偏移和可选值可能不同。
+> **状态：单平台参考实现。** 参考验证平台为 **机械革命 X8 Pro**（MECHREVO X8 Pro）：第 11 代 Intel Tiger Lake-H + NVIDIA GA106M、混合输出、无 MUX。不同固件的变量名、偏移和可选值可能不同。
 >
 > 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)、[PRIVACY.md](PRIVACY.md)、[docs/safety.md](docs/safety.md)。仓库不包含任何厂商固件、BIOS 镜像、VBIOS、Logo 或厂商代码。
 
@@ -47,11 +47,13 @@
 
 如果目标是开机自检阶段双屏同时显示，本方法可能不适用。参考平台上失败的组合记录在 [docs/findings.md](docs/findings.md)。
 
-## 参考结果（已匿名化）
+## 参考结果（机械革命 X8 Pro）
 
 | 项目 | 值 |
 |---|---|
-| 平台类别 | 第 11 代 Intel Tiger Lake-H + NVIDIA GA106M，混合输出，无 MUX |
+| 笔记本 | 机械革命 X8 Pro（MECHREVO X8 Pro） |
+| CPU / GPU | 第 11 代 Intel Tiger Lake-H + NVIDIA GA106M |
+| 显示拓扑 | 混合输出，无 MUX |
 | Setup 变量 | `SaSetup` |
 | 变量 GUID | `72C5E28C-7783-43A1-8767-FAD73FCCAFA4` |
 | 数据大小 | `0x440` 字节 |
@@ -72,7 +74,7 @@
 - 把独显 GOP 设备路径加入 `ConOut` / `ConOutDev` 后，重启会被固件恢复为核显顺序，不能作为持久开关。
 - 在 UEFI 环境中，核显和独显的 GOP 句柄可能同时存在，但固件仍然只把核显作为启动控制台。GOP 存在不等于启动画面会出现在外接屏。
 
-具体机型号、固件版本、序列号、系统 UUID 和机器标识均已省略。参考配置见 [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/)。
+机型作为兼容性参考公开；固件版本、序列号、系统 UUID 和其他机器标识未包含。机型名称仅用于标识测试硬件，本项目与机械革命厂商无关。参考配置见 [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/)。
 
 ## 前提条件
 
@@ -91,7 +93,7 @@
 ### 1. 在 IFR 中定位字段
 
 ```bash
-git clone https://github.com/<your-account>/dgpu-boot-display.git
+git clone https://github.com/xiasheng0/dgpu-boot-display.git
 cd dgpu-boot-display
 
 python3 tools/ifr_find.py setup.ifr.txt "Primary Display" "Internal Graphics"
@@ -207,9 +209,9 @@ sha256sum mode-external.bin verify-external.bin
 本项目是静态、离线工具：
 
 - 没有遥测、分析、网络请求或账户系统；
-- 仓库不包含序列号、系统 UUID、MAC 地址、主机名、用户名或个人路径；
+- 仓库不包含序列号、系统 UUID、MAC 地址、主机名、本机用户名或个人路径；
 - 不包含 BIOS/IFR/NVRAM 转储；
-- 参考平台和结果已匿名化。
+- 测试机型（机械革命 X8 Pro）和维护者的 GitHub 昵称已按维护者意愿公开；固件版本和机器标识未包含。
 
 [PRIVACY.md](PRIVACY.md) 给出了分享日志或 Issue 前的检查清单。GitHub 平台本身会按其规则处理仓库和 Issue 数据。
 
@@ -217,11 +219,15 @@ sha256sum mode-external.bin verify-external.bin
 
 欢迎提供脱敏的平台报告、修正后的配置文件和工具改进。**不要上传固件镜像、IFR 文本、变量转储，或包含机器标识的日志。** 请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## 维护者
+
+参考测试和本仓库由 [@xiasheng0](https://github.com/xiasheng0) 维护。
+
 ## 仓库结构
 
 ```text
-docs/                         方法、安全说明、匿名化发现
-examples/                     匿名化参考配置
+docs/                         方法、安全说明、脱敏后的参考结果
+examples/                     测试机型的脱敏参考配置
 tools/dmpstore.py             读取/检查/修改 dmpstore 变量文件
 tools/apply_profile.py        应用并校验命名模式
 tools/ifr_find.py             在文本 IFR 中搜索设置字段

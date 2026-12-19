@@ -1,11 +1,12 @@
-# Anonymized findings
+# Findings: MECHREVO X8 Pro reference
 
-These results were collected on one reference laptop. They are evidence for the method, not a compatibility matrix. The exact laptop model, firmware version, timestamps, serial numbers, DMI UUIDs, and full variable dumps are intentionally omitted. No vendor firmware or extracted form text is included in this repository.
+These results were collected on one reference laptop, a MECHREVO X8 Pro. They are evidence for the method, not a compatibility matrix. The laptop model is disclosed; the firmware version, timestamps, serial numbers, DMI UUIDs, and full variable dumps are intentionally omitted. No vendor firmware or extracted form text is included in this repository.
 
 ## Reference platform
 
 | Property | Value |
 |---|---|
+| Laptop | MECHREVO X8 Pro (机械革命 X8 Pro) |
 | CPU family | 11th-gen Intel Tiger Lake-H |
 | Discrete GPU | NVIDIA GA106M |
 | Graphics topology | hybrid graphics, no MUX observed |
@@ -13,7 +14,7 @@ These results were collected on one reference laptop. They are evidence for the 
 | External output tested | DisplayPort on the dGPU |
 | Firmware setup store | `SaSetup`, GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`, data size `0x440` |
 
-The reference machine is intentionally not named. The test was not a controlled study across firmware versions.
+The model name is used only to identify the tested hardware; this project is not affiliated with MECHREVO. The test was not a controlled study across firmware versions.
 
 ## Setup fields identified
 

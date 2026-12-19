@@ -252,4 +252,4 @@ The reference finding is a single data point. Firmware families differ:
 - machines with a MUX may have different display routing;
 - external ports may be wired differently.
 
-Before reporting success, record the field names, offsets, option values, firmware family, and the exact model only if you are comfortable making it public. Do not include serial numbers, DMI UUIDs, or full variable dumps.
+The reference test was performed on a MECHREVO X8 Pro. Before reporting success on another machine, record the field names, offsets, option values, firmware family, and the model only if you are comfortable making it public. Do not include serial numbers, DMI UUIDs, or full variable dumps.

@@ -6,7 +6,7 @@
 
 A reversible UEFI NVRAM technique for laptops whose external display connectors are wired to the discrete GPU. The project provides the method, a tiny offline patch/verify toolkit, and a generator for a UEFI Shell USB kit.
 
-> **Status: single-platform reference implementation.** Reference-tested on an Intel Tiger Lake-H + NVIDIA GA106M hybrid laptop with no MUX. Setup-variable offsets are firmware-specific. Read [DISCLAIMER.md](DISCLAIMER.md), [PRIVACY.md](PRIVACY.md), and [docs/safety.md](docs/safety.md) before touching NVRAM.
+> **Status: single-platform reference implementation.** Reference-tested on a **MECHREVO X8 Pro** (机械革命 X8 Pro) with an 11th-gen Intel Tiger Lake-H CPU and NVIDIA GA106M GPU, hybrid graphics, no MUX. Setup-variable offsets are firmware-specific. Read [DISCLAIMER.md](DISCLAIMER.md), [PRIVACY.md](PRIVACY.md), and [docs/safety.md](docs/safety.md) before touching NVRAM.
 >
 > This repository contains no vendor firmware, BIOS images, VBIOS, logos, or extracted vendor code.
 
@@ -56,11 +56,13 @@ A UEFI Shell kit switches between the external mode and the default mode. The se
 
 If you need both panels lit *during* POST, this may not be the right approach. See [docs/findings.md](docs/findings.md) for the combinations that failed on the reference platform.
 
-## Reference result (anonymized)
+## Reference result (MECHREVO X8 Pro)
 
 | Item | Value |
 |---|---|
-| Platform class | 11th-gen Intel Tiger Lake-H + NVIDIA GA106M, hybrid graphics, no MUX |
+| Laptop | MECHREVO X8 Pro (机械革命 X8 Pro) |
+| CPU / GPU | 11th-gen Intel Tiger Lake-H + NVIDIA GA106M |
+| Graphics topology | hybrid graphics, no MUX |
 | Setup variable | `SaSetup` |
 | Variable GUID | `72C5E28C-7783-43A1-8767-FAD73FCCAFA4` |
 | Data size | `0x440` bytes |
@@ -81,7 +83,7 @@ Observed negatives:
 - Adding the dGPU GOP path to `ConOut`/`ConOutDev` did not survive a reboot. The firmware rebuilt the console device order. This is not a reliable persistent solution.
 - Both the iGPU and dGPU GOP handles can exist in the UEFI environment while the firmware still chooses only the iGPU for console output. Presence of a GOP is not enough.
 
-Exact models, firmware versions, serial numbers, system UUIDs, and machine-specific identifiers are intentionally not published. See [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/) for the sanitized profile.
+The laptop model is included as a compatibility reference. Firmware version, serial numbers, system UUIDs, and other machine-specific identifiers are not published. The model name is used only to identify the tested hardware; this project is not affiliated with MECHREVO. See [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/) for the sanitized profile.
 
 ## Requirements
 
@@ -100,7 +102,7 @@ The commands below assume you already have an IFR text file and a way to boot a 
 ### 1. Locate the fields in your own IFR
 
 ```bash
-git clone https://github.com/<your-account>/dgpu-boot-display.git
+git clone https://github.com/xiasheng0/dgpu-boot-display.git
 cd dgpu-boot-display
 
 python3 tools/ifr_find.py setup.ifr.txt "Primary Display" "Internal Graphics"
@@ -224,9 +226,9 @@ If the display configuration is wrong, boot the USB kit and load the original or
 This repository is static and offline:
 
 - no telemetry, analytics, network calls, or accounts;
-- no serial numbers, machine UUIDs, MAC addresses, hostnames, usernames, or personal paths in the repository;
+- no serial numbers, machine UUIDs, MAC addresses, hostnames, local usernames, or personal paths in the repository;
 - no BIOS/IFR/NVRAM dumps;
-- the reference platform and test results are anonymized.
+- the tested laptop model (MECHREVO X8 Pro) and the maintainer's GitHub handle are disclosed by choice; firmware version and machine identifiers are not.
 
 See [PRIVACY.md](PRIVACY.md) for the checklist used when sharing logs or issues. GitHub itself processes repository and issue data under its own terms.
 
@@ -234,11 +236,15 @@ See [PRIVACY.md](PRIVACY.md) for the checklist used when sharing logs or issues.
 
 Sanitized platform reports, corrected profiles, and tool improvements are welcome. Do **not** upload firmware images, IFR text, variable dumps, or logs containing machine identifiers. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
+## Maintainer
+
+The reference test and this repository are maintained by [@xiasheng0](https://github.com/xiasheng0).
+
 ## Repository layout
 
 ```text
-docs/                         Method, safety notes, anonymized findings
-examples/                     A sanitized reference profile
+docs/                         Method, safety notes, sanitized reference findings
+examples/                     A sanitized reference profile for the tested model
 tools/dmpstore.py             Read/inspect/patch dmpstore variable files
 tools/apply_profile.py        Apply and validate a named mode profile
 tools/ifr_find.py             Search a text IFR dump for setup fields

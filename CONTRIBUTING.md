@@ -6,7 +6,7 @@ Thanks for helping improve the project. This repository documents a hardware-spe
 
 - Use and test only on hardware you own or are authorized to modify.
 - Do not add firmware images, BIOS/EC/ME dumps, VBIOS, IFR text, NVRAM/setup-variable dumps, vendor utilities, or vendor logos.
-- Do not add serial numbers, service tags, system UUIDs, MAC addresses, hostnames, usernames, personal filesystem paths, email addresses, or photos showing any of those.
+- Do not add serial numbers, service tags, system UUIDs, MAC addresses, hostnames, local OS usernames, personal filesystem paths, email addresses, or photos showing any of those.
 - Do not add instructions that bypass Secure Boot, firmware write protection, licensing, or access controls.
 - Contributions are accepted under the repository's MIT license.
 - Keep the method limited to UEFI setup variables and user-space/SDK tooling; do not add firmware flashing workflows.
