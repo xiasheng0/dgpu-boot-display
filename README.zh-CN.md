@@ -244,6 +244,20 @@ python3 -m unittest discover -s tests -v
 
 测试使用合成的变量记录，不需要访问固件；同时会检查仓库中是否出现常见固件二进制格式或明显的个人信息。
 
+## 相关工作
+
+下面这些项目可作为工具、证据组织方式或相邻固件工作的参考。它们不是本仓库的依赖，也不被表述为“外接屏 POST 显示”这一同题问题的现成解法。
+
+| 项目 | 可参考什么 | 边界 |
+|---|---|---|
+| [LongSoft/UEFITool](https://github.com/LongSoft/UEFITool) | 查看 UEFI 固件镜像，并从自己的备份中提取 Setup 模块 | 固件查看工具；不决定开机显示策略 |
+| [LongSoft/IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) | 把 UEFI IFR 数据转成可读文本，用于定位 Primary Display 等字段 | 只做提取；偏移仍须在目标固件上确认 |
+| [datasone/setup_var.efi](https://github.com/datasone/setup_var.efi) | UEFI Shell 下读写变量的工具，与 `dmpstore` 工作流相邻 | 通用变量工具；本项目使用带校验的 profile 与回读检查 |
+| [ElDavoo/tongfang-gm7mg7p-re](https://github.com/ElDavoo/tongfang-gm7mg7p-re) | 同方 GM7MG7P 同板逆向记录与证据组织方式 | 侧重 EC/Control Center；不是外接屏开机显示解法 |
+| [NicoPi-dev/msi-gp76-bios-hidden-options](https://github.com/NicoPi-dev/msi-gp76-bios-hidden-options) | 用 IFR 数据映射 AMI Aptio V 隐藏 Setup 选项的完整例子 | 厂商与目标不同；适合参考文档组织方式 |
+| [joaovcolussi/samsung-galaxy-book2-bios-unlock-undervolt](https://github.com/joaovcolussi/samsung-galaxy-book2-bios-unlock-undervolt) | 不刷机、用 `setup_var` 分阶段改 NVRAM 并记录结果的工作流 | 机器与目标不同；适合参考安全与结果报告方式 |
+| [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) | 引导器侧 GOP 控制台背景，包括 `ProvideConsoleGop` | 引导器路线；本项目改的是固件 Setup 策略 |
+
 ## 许可证
 
 MIT，详见 [LICENSE](LICENSE)。本项目是独立的互操作性研究项目，与任何笔记本、GPU 或固件厂商无关，也未获得其认可或支持。详见 [DISCLAIMER.md](DISCLAIMER.md)。

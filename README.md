@@ -261,6 +261,20 @@ python3 -m unittest discover -s tests -v
 
 The tests use synthetic variable records and do not access firmware. They also check that no common binary firmware formats or obvious personal identifiers are present in the tree.
 
+## Related work
+
+These projects are references for tools, evidence organization, or adjacent firmware work. They are not dependencies of this repository, and none is presented as a same-problem solution for external-monitor POST output.
+
+| Project | What to use it for | Boundary |
+|---|---|---|
+| [LongSoft/UEFITool](https://github.com/LongSoft/UEFITool) | Inspecting UEFI firmware images and extracting setup modules from your own dump | Firmware inspection tooling; it does not choose a boot-display policy |
+| [LongSoft/IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) | Turning UEFI IFR data into readable setup-form text so fields such as Primary Display can be located | Extraction only; offsets still have to be confirmed on the target firmware |
+| [datasone/setup_var.efi](https://github.com/datasone/setup_var.efi) | A UEFI Shell variable read/write tool in the same problem space as `dmpstore` workflows | General variable tooling; this project uses guarded profiles and readback checks |
+| [ElDavoo/tongfang-gm7mg7p-re](https://github.com/ElDavoo/tongfang-gm7mg7p-re) | Same-board TongFang GM7MG7P reverse-engineering notes and evidence organization | EC/Control Center focused; not an external-boot-display solution |
+| [NicoPi-dev/msi-gp76-bios-hidden-options](https://github.com/NicoPi-dev/msi-gp76-bios-hidden-options) | A worked example of mapping AMI Aptio V hidden setup options from IFR data | Different vendor and goal; useful as a documentation pattern |
+| [joaovcolussi/samsung-galaxy-book2-bios-unlock-undervolt](https://github.com/joaovcolussi/samsung-galaxy-book2-bios-unlock-undervolt) | A no-flash `setup_var` workflow with staged NVRAM edits and recorded results | Different machine and goal; useful as a safety/result-reporting pattern |
+| [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) | Bootloader-side GOP console context, including `ProvideConsoleGop` | Bootloader route; this project changes the firmware setup policy instead |
+
 ## License
 
 MIT — see [LICENSE](LICENSE). This is an independent interoperability research project and is not affiliated with, endorsed by, or supported by any laptop, GPU, or firmware vendor. See [DISCLAIMER.md](DISCLAIMER.md).
