@@ -6,7 +6,7 @@
 
 A reversible UEFI NVRAM technique for laptops whose external display connectors are wired to the discrete GPU. The project provides the method, a tiny offline patch/verify toolkit, and a generator for a UEFI Shell USB kit.
 
-> **Status: single-platform reference implementation.** Reference-tested on a **MECHREVO X8 Pro** (机械革命 X8 Pro) with an 11th-gen Intel Tiger Lake-H CPU and NVIDIA GA106M GPU, hybrid graphics, no MUX. Setup-variable offsets are firmware-specific. Read [DISCLAIMER.md](DISCLAIMER.md), [PRIVACY.md](PRIVACY.md), and [docs/safety.md](docs/safety.md) before touching NVRAM.
+> **Status: single-platform reference implementation.** Reference-tested on a **MECHREVO X8 Pro** (机械革命 X8 Pro) with an 11th-gen Intel Tiger Lake-H CPU and NVIDIA GA106M GPU, hybrid graphics; display-routing topology not fully characterized. Setup-variable offsets are firmware-specific. Read [DISCLAIMER.md](DISCLAIMER.md), [PRIVACY.md](PRIVACY.md), and [docs/safety.md](docs/safety.md) before touching NVRAM.
 >
 > This repository contains no vendor firmware, BIOS images, VBIOS, logos, or extracted vendor code.
 
@@ -62,7 +62,7 @@ If you need both panels lit *during* POST, this may not be the right approach. S
 |---|---|
 | Laptop | MECHREVO X8 Pro (机械革命 X8 Pro) |
 | CPU / GPU | 11th-gen Intel Tiger Lake-H + NVIDIA GA106M |
-| Graphics topology | hybrid graphics, no MUX |
+| Graphics topology | hybrid graphics; external connectors dGPU-wired; internal-panel routing depends on firmware display mode |
 | Setup variable | `SaSetup` |
 | Variable GUID | `72C5E28C-7783-43A1-8767-FAD73FCCAFA4` |
 | Data size | `0x440` bytes |
@@ -80,7 +80,7 @@ Observed with the external profile:
 Observed negatives:
 
 - `Primary Display = PEG` **with `Internal Graphics = Enabled`** was not stable. After a boot, the firmware had rewritten Primary Display back to HG. Do not assume this gives both displays at POST.
-- Adding the dGPU GOP path to `ConOut`/`ConOutDev` did not survive a reboot. The firmware rebuilt the console device order. This is not a reliable persistent solution.
+- External-first `ConOut`/`ConOutDev` did not change pre-OS output on the reference platform. Post-boot persistence was not established in the reference test, so treat ConOut edits as diagnostics, not a persistent boot mode.
 - Both the iGPU and dGPU GOP handles can exist in the UEFI environment while the firmware still chooses only the iGPU for console output. Presence of a GOP is not enough.
 
 The laptop model is included as a compatibility reference. Firmware version, serial numbers, system UUIDs, and other machine-specific identifiers are not published. The model name is used only to identify the tested hardware; this project is not affiliated with MECHREVO. See [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/) for the sanitized profile.
@@ -208,7 +208,7 @@ This project changes the variable the firmware reads *before* it initializes the
 
 ## Why not `ConOut`?
 
-`ConOut` and `ConOutDev` are UEFI console variables, not the primary-display policy. Adding the external GOP device path to them can change output inside a running UEFI Shell session, but on the tested firmware the values were restored on the next boot. Treat those edits as session-local experiments, not a persistent boot mode. Use the primary-display setting for the boot-time switch.
+`ConOut` and `ConOutDev` are UEFI console variables, not the primary-display policy. In the reference test, an external-first console order did not change pre-OS output on the next cold boot, and post-boot persistence was not established. Treat those edits as diagnostics, not a persistent boot mode. Use the primary-display setting for the boot-time switch.
 
 ## Safety and recovery
 

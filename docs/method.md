@@ -11,7 +11,7 @@ A hybrid laptop can route the internal panel and the external connectors in seve
 - both on the dGPU;
 - through a hardware MUX that changes the routing.
 
-This project targets the first case without a MUX. Check it rather than assuming from the laptop's marketing name:
+This project targets cases where the external connectors are dGPU-wired and the firmware primary-display policy controls the pre-OS console. If the platform has a MUX or a firmware display-mode switch, characterize that behavior separately; it may override the setup field. Check the topology rather than assuming from the laptop's marketing name:
 
 ```bash
 lspci -nnk | grep -A3 -E 'VGA|3D'
@@ -220,7 +220,7 @@ The working external mode uses `Primary Display=PEG` and `Internal Graphics=Auto
 
 ## 9. Why not adjust the console or GRUB instead?
 
-`ConOut` and `ConOutDev` change which console devices the UEFI environment knows about. On the reference platform, adding the dGPU GOP path to them produced output in the UEFI Shell session but was not retained after reboot. The firmware rebuilt the console list. A persistent primary-display policy is a better target.
+`ConOut` and `ConOutDev` change which console devices the UEFI environment knows about. On the reference platform, an external-first console order read back correctly in the UEFI Shell but did not change pre-OS output on the next cold boot; post-boot persistence was not established. A persistent primary-display policy is the better target.
 
 GRUB's `terminal_output`, `GRUB_GFXMODE`, and `GRUB_VIDEO_ADAPTORS` settings run after the firmware has initialized video. They cannot make a display connector work if the firmware never brought up the corresponding GOP/display path.
 

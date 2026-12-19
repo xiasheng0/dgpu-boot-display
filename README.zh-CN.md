@@ -6,7 +6,7 @@
 
 本项目适用于“内屏接核显、外接显示口接独显”的笔记本：通过修改 UEFI NVRAM 中的一个显示策略设置，让独显成为启动阶段的主显示。设置可回滚，提供离线校验工具和 UEFI Shell U 盘工具包生成器。
 
-> **状态：单平台参考实现。** 参考验证平台为 **机械革命 X8 Pro**（MECHREVO X8 Pro）：第 11 代 Intel Tiger Lake-H + NVIDIA GA106M、混合输出、无 MUX。不同固件的变量名、偏移和可选值可能不同。
+> **状态：单平台参考实现。** 参考验证平台为 **机械革命 X8 Pro**（MECHREVO X8 Pro）：第 11 代 Intel Tiger Lake-H + NVIDIA GA106M、混合输出；显示路由拓扑尚未完全定性。不同固件的变量名、偏移和可选值可能不同。
 >
 > 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)、[PRIVACY.md](PRIVACY.md)、[docs/safety.md](docs/safety.md)。仓库不包含任何厂商固件、BIOS 镜像、VBIOS、Logo 或厂商代码。
 
@@ -53,7 +53,7 @@
 |---|---|
 | 笔记本 | 机械革命 X8 Pro（MECHREVO X8 Pro） |
 | CPU / GPU | 第 11 代 Intel Tiger Lake-H + NVIDIA GA106M |
-| 显示拓扑 | 混合输出，无 MUX |
+| 显示拓扑 | 混合输出；外接接口由独显驱动；内屏路由取决于固件显示模式 |
 | Setup 变量 | `SaSetup` |
 | 变量 GUID | `72C5E28C-7783-43A1-8767-FAD73FCCAFA4` |
 | 数据大小 | `0x440` 字节 |
@@ -71,7 +71,7 @@
 失败的尝试：
 
 - `Primary Display = PEG` 且 `Internal Graphics = Enabled` 不稳定：一次启动后固件把 Primary Display 写回了 HG。不要把它当作稳定的双屏 POST 方案。
-- 把独显 GOP 设备路径加入 `ConOut` / `ConOutDev` 后，重启会被固件恢复为核显顺序，不能作为持久开关。
+- 把 `ConOut` / `ConOutDev` 改为独显路径优先后，参考平台开机阶段输出没有改变；重启后的持久性未在参考测试中定版，因此 ConOut 修改只能作诊断，不能作为持久启动模式。
 - 在 UEFI 环境中，核显和独显的 GOP 句柄可能同时存在，但固件仍然只把核显作为启动控制台。GOP 存在不等于启动画面会出现在外接屏。
 
 机型作为兼容性参考公开；固件版本、序列号、系统 UUID 和其他机器标识未包含。机型名称仅用于标识测试硬件，本项目与机械革命厂商无关。参考配置见 [examples/tigerlake-hybrid-reference/](examples/tigerlake-hybrid-reference/)。
@@ -191,7 +191,7 @@ sha256sum mode-external.bin verify-external.bin
 
 ## 为什么不改 `ConOut`？
 
-`ConOut`/`ConOutDev` 是 UEFI 控制台变量，不是主显示策略。把外接 GOP 设备路径加进去，可能改变当前 UEFI Shell 会话中的输出，但在测试固件上下一次启动会被恢复。它适合做会话内实验，不适合作为长期启动模式开关。
+`ConOut`/`ConOutDev` 是 UEFI 控制台变量，不是主显示策略。参考测试中，把控制台顺序改为独显路径优先后，下一次冷启动的开机阶段输出没有改变；重启后的持久性未定版。它只能作诊断，不适合作为长期启动模式开关。
 
 ## 安全与恢复
 

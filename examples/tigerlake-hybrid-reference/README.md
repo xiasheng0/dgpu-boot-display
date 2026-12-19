@@ -1,4 +1,4 @@
-# Reference profile: MECHREVO X8 Pro (Tiger Lake-H + NVIDIA, no MUX)
+# Reference profile: MECHREVO X8 Pro (Tiger Lake-H + NVIDIA)
 
 This folder is a sanitized record of the platform on which the method was tested: a MECHREVO X8 Pro. It contains **no firmware, IFR text, or dmpstore dumps**, and it should not be applied to another machine without confirming every identity field.
 
@@ -7,8 +7,8 @@ This folder is a sanitized record of the platform on which the method was tested
 - laptop: MECHREVO X8 Pro (机械革命 X8 Pro)
 - 11th-gen Intel Tiger Lake-H CPU family
 - NVIDIA GA106M discrete GPU
-- hybrid graphics, no MUX observed
-- internal eDP panel driven by the iGPU
+- hybrid graphics; display-routing topology not fully characterized
+- internal eDP panel iGPU-driven in the default hybrid state
 - external DisplayPort on the dGPU
 - setup variable `SaSetup`
 - variable GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`
@@ -59,6 +59,6 @@ Then build and use the USB kit. The actual binary dumps are generated from your 
 - External mode: external monitor showed the vendor POST logo and GRUB; iGPU disappeared from the OS; internal panel dark.
 - Default mode: internal panel worked; external monitor was only usable after the OS driver loaded.
 - Failed variant: `Primary=PEG` with `Internal=Enabled` was normalized back to `Primary=HG` after a boot.
-- Failed persistence: external-first `ConOut`/`ConOutDev` was installed successfully in a UEFI Shell but restored by the firmware after reboot.
+- Negative result: external-first `ConOut`/`ConOutDev` read back correctly in a UEFI Shell but did not change pre-OS output on the next cold boot; post-boot persistence was not established.
 
 The detailed, sanitized write-up is in [docs/findings.md](../../docs/findings.md). This is a single-platform result; it is not a guarantee for other firmware.

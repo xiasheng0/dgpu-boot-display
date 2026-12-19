@@ -9,8 +9,8 @@ These results were collected on one reference laptop, a MECHREVO X8 Pro. They ar
 | Laptop | MECHREVO X8 Pro (机械革命 X8 Pro) |
 | CPU family | 11th-gen Intel Tiger Lake-H |
 | Discrete GPU | NVIDIA GA106M |
-| Graphics topology | hybrid graphics, no MUX observed |
-| Internal panel | eDP, driven by the iGPU |
+| Graphics topology | hybrid graphics; external connectors dGPU-wired; internal-panel routing depends on firmware display mode |
+| Internal panel | eDP; iGPU-driven in the default hybrid state |
 | External output tested | DisplayPort on the dGPU |
 | Firmware setup store | `SaSetup`, GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`, data size `0x440` |
 
@@ -63,9 +63,9 @@ A post-boot readback alone does not prove what the firmware used during the earl
 
 ### D. Console device paths
 
-The `ConOut` and `ConOutDev` variables were changed to list the dGPU GOP path first, then the iGPU path. Readback after the write matched the new files while still in the UEFI Shell. After the next boot, both variables were back to the iGPU-only order.
+The `ConOut` and `ConOutDev` variables were changed to list the dGPU GOP path first, then the iGPU path. Readback after the write matched the new files while still in the UEFI Shell. On the next cold boot, pre-OS output was unchanged: the internal panel lit and the external monitor stayed dark before the OS. Post-boot persistence of the edited console order was not established in this reference test.
 
-The console device order is therefore session-local on this firmware, not a persistent boot-display switch.
+The console-device order is therefore not a proven persistent boot-display switch on this firmware; treat it as a diagnostic, not the control point.
 
 ### E. GOP handles
 
@@ -88,7 +88,7 @@ The firmware still used the iGPU for the default console. A dGPU GOP being prese
 - Windows boot behavior.
 - Resume/suspend and hot-plug behavior.
 - The vendor recovery environment.
-- Hardware MUX configurations.
+- Display-routing topology beyond the reference observations, including any MUX or display-mode behavior not isolated in the reference test.
 - Other firmware versions or laptop models.
 - OS shutdown animations.
 
